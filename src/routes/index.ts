@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { healthCheck } from '../handlers';
+import { createUserRoutes } from './userRoutes';
+
+/**
+ * Creates and configures all application routes
+ * @returns Router with all endpoints configured
+ */
+export const createRoutes = (): Router => {
+  const router = Router();
+
+  // Health check endpoint
+  router.get('/health', healthCheck);
+
+  // User routes
+  router.use('/users', createUserRoutes());
+
+  return router;
+};
+
+export { createUserRoutes } from './userRoutes';
