@@ -70,7 +70,7 @@ app.use("*", (req, res) => {
   });
 });
 
-// Error handling middleware
+// Error handling middleware - handles all unhandled errors including async ones
 app.use(
   (
     error: Error,
@@ -79,6 +79,23 @@ app.use(
     next: express.NextFunction
   ) => {
     console.error("Unhandled error:", error);
+
+    // Check if response already sent
+    if (res.headersSent) {
+      return next(error);
+    }
+
+    // Handle "not implemented" errors specifically for interview template
+    if (error.message && error.message.includes("not implemented")) {
+      res.status(501).json({
+        error: "Not Implemented",
+        message: error.message,
+        hint: "This endpoint needs to be implemented as part of the interview task",
+      });
+      return;
+    }
+
+    // Handle other errors
     res.status(500).json({
       error: "Internal Server Error",
       message: "An unexpected error occurred",

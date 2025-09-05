@@ -15,27 +15,14 @@ export const getAllUsers = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  try {
-    const users = await userService.getAllUserSummaries();
+  // TODO: Step 1 Handler Implementation
+  // 1. Call get all users from service layer
+  // 2. Create success response with ApiResponse<UserSummary[]> format
+  // 3. Include data, success: true, and message
+  // 4. Send with 200 status code
+  // 5. In case of error, return 500 status with error response 
 
-    const response: ApiResponse<UserSummary[]> = {
-      data: users,
-      success: true,
-      message: `Retrieved ${users.length} users`,
-    };
-
-    res.status(200).json(response);
-  } catch (error) {
-    console.error("Error in getAllUsers handler:", error);
-
-    const errorResponse: ApiResponse<UserSummary[]> = {
-      data: [],
-      success: false,
-      message: "Failed to retrieve users",
-    };
-
-    res.status(500).json(errorResponse);
-  }
+  throw new Error("getAllUsers handler not implemented");
 };
 
 /**
@@ -47,39 +34,15 @@ export const getUsersByRole = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  try {
-    const role = req.query.role as string;
+  // TODO: Step 2 Handler Implementation
+  // 1. Extract role from query parameters
+  // 2. Validate role parameter exists, return 400 error if missing
+  // 3. Call get users by role from service layer
+  // 4. Create success response with message
+  // 5. Send with 200 status code
+  // 6. In case of error, return 500 status with error response 
 
-    if (!role) {
-      const response: ApiResponse<UserSummary[]> = {
-        data: [],
-        success: false,
-        message: "Role query parameter is required",
-      };
-      res.status(400).json(response);
-      return;
-    }
-
-    const users = await userService.getUserSummariesByRole(role);
-
-    const response: ApiResponse<UserSummary[]> = {
-      data: users,
-      success: true,
-      message: `Retrieved ${users.length} users with role '${role}'`,
-    };
-
-    res.status(200).json(response);
-  } catch (error) {
-    console.error("Error in getUsersByRole handler:", error);
-
-    const errorResponse: ApiResponse<UserSummary[]> = {
-      data: [],
-      success: false,
-      message: "Failed to retrieve users by role",
-    };
-
-    res.status(500).json(errorResponse);
-  }
+  throw new Error("getUsersByRole handler not implemented");
 };
 
 /**
@@ -91,29 +54,14 @@ export const getUsersWithPosts = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  try {
-    const role = req.query.role as string | undefined;
-    const usersWithPosts = await userService.getUsersWithPosts(role);
+  // TODO: Step 3 Handler Implementation
+  // 1. Extract optional role from query parameters
+  // 2. Call get users with posts from service layer
+  // 3. Create success response with message
+  // 4. Send with 200 status code
+  // 5. In case of error, return 500 status with error response 
 
-    const filterMessage = role ? ` with role '${role}'` : "";
-    const response: ApiResponse<UserWithPosts[]> = {
-      data: usersWithPosts,
-      success: true,
-      message: `Retrieved ${usersWithPosts.length} users${filterMessage} with their posts`,
-    };
-
-    res.status(200).json(response);
-  } catch (error) {
-    console.error("Error in getUsersWithPosts handler:", error);
-
-    const errorResponse: ApiResponse<UserWithPosts[]> = {
-      data: [],
-      success: false,
-      message: "Failed to retrieve users with posts",
-    };
-
-    res.status(500).json(errorResponse);
-  }
+  throw new Error("getUsersWithPosts handler not implemented");
 };
 
 /**

@@ -14,13 +14,10 @@ import { UserSummary, UserWithPosts, Post } from "../types";
  * @returns Promise<UserSummary[]>
  */
 export const getAllUserSummaries = async (): Promise<UserSummary[]> => {
-  const users = await userRepository.getAllUsers();
-
-  // Transform all users to summary format (no filtering)
-  return users.map((user) => ({
-    id: user.id,
-    name: user.name,
-  }));
+  // TODO: Step 1 Implementation
+  // 1. Get users from database
+  // 2. Transform users to UserSummary format (only id and name)
+  throw new Error("getAllUserSummaries not implemented");
 };
 
 /**
@@ -33,16 +30,11 @@ export const getAllUserSummaries = async (): Promise<UserSummary[]> => {
 export const getUserSummariesByRole = async (
   role: string
 ): Promise<UserSummary[]> => {
-  const users = await userRepository.getAllUsers();
-
-  // Filter users by specified role
-  const filteredUsers = users.filter((user) => user.role === role);
-
-  // Transform to summary format
-  return filteredUsers.map((user) => ({
-    id: user.id,
-    name: user.name,
-  }));
+  // TODO: Step 2 Implementation
+  // 1. Get users from database
+  // 2. Filter users by the specified role parameter
+  // 3. Transform filtered users to UserSummary format (only id and name)
+  throw new Error("getUserSummariesByRole not implemented");
 };
 
 /**
@@ -56,40 +48,14 @@ export const getUserSummariesByRole = async (
 export const getUsersWithPosts = async (
   role?: string
 ): Promise<UserWithPosts[]> => {
-  const users = await userRepository.getAllUsers();
-
-  // Filter users based on role parameter (all users if no role specified)
-  const filteredUsers = role
-    ? users.filter((user) => user.role === role)
-    : users; // Return all users if no role filter
-
-  // Fetch all posts from external API
-  let allPosts: Post[] = [];
-  try {
-    const response = await axios.get<Post[]>(
-      "https://jsonplaceholder.typicode.com/posts"
-    );
-    allPosts = response.data;
-  } catch (error) {
-    console.error("Failed to fetch posts from external API:", error);
-    // Continue with empty posts array if API fails
-  }
-
-  // Transform users and attach their posts
-  return filteredUsers.map((user) => {
-    // Find posts for this user and take first 3
-    const userPosts = allPosts
-      .filter((post) => post.userId === user.id)
-      .slice(0, 3)
-      .map((post) => ({
-        id: post.id,
-        title: post.title,
-      }));
-
-    return {
-      id: user.id,
-      name: user.name,
-      posts: userPosts,
-    };
-  });
+  // TODO: Step 3 Implementation
+  // 1. Get users from database
+  // 2. Filter users by role (if role parameter provided), or use all users if no role
+  // 3. Fetch posts from external API: https://jsonplaceholder.typicode.com/posts
+  // 4. For each user, find their posts and take only first 3
+  // 5. Transform to UserWithPosts format
+  // - Filter posts by post.userId === user.id
+  // - Get first 3 posts
+  // - Transform posts to PostSummary format: { id: post.id, title: post.title }
+  throw new Error("getUsersWithPosts not implemented");
 };
